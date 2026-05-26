@@ -1,0 +1,38 @@
+{
+  "_comment": "=======================================================",
+  "_comment2": "  MODEL: Lead Data Structure",
+  "_comment3": "  In a real CRM system, this JSON shape would be sent",
+  "_comment4": "  to a backend API (e.g. HubSpot, Salesforce, or your",
+  "_comment5": "  own database) when a visitor submits the form.",
+  "_comment6": "=======================================================",
+
+  "lead": {
+    "id": "auto-generated-by-server",
+    "createdAt": "2024-01-01T00:00:00Z",
+    "source": "Website Lead Form",
+
+    "contact": {
+      "name": "Jane Doe",
+      "email": "jane@example.com",
+      "phone": "+1-555-000-0000"
+    },
+
+    "message": "I'm interested in learning more about your services.",
+
+    "status": "new",
+    "assignedTo": null,
+    "tags": ["website", "inbound"],
+
+    "crmNotes": {
+      "_explanation": [
+        "In a CRM system, each lead is stored like this object.",
+        "Automation tools (like Zapier or Make) can then:",
+        "  1. Send a welcome email to the lead (email marketing)",
+        "  2. Notify your sales team via Slack or email",
+        "  3. Add the lead to a drip campaign sequence",
+        "  4. Create a task for a salesperson to follow up",
+        "  5. Score the lead based on their message content"
+      ]
+    }
+  }
+}

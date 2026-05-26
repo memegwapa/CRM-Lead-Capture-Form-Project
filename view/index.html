@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CRM Lead Capture Form — capture and manage inbound leads." />
+  <title>Lead Capture | CRM System</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  
+</head>
+
+<body>
+  <main class="page-wrapper" role="main">
+
+    <header class="brand-header">
+      <span class="brand-tag">CRM Lead Capture</span>
+      <h1>Let's <span>Connect</span></h1>
+      <p>Fill in your details below and our team will reach out within 24 hours.</p>
+    </header>
+
+    <section class="form-card" aria-label="Lead capture form">
+      <div id="formPanel">
+
+        <form id="leadForm" novalidate aria-label="Lead information form">
+       
+          <div class="form-group">
+            <label for="name">
+              Full Name <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form-control"
+              placeholder="e.g. Maria Santos"
+              autocomplete="name"
+              required
+              aria-required="true"
+              aria-describedby="nameError"
+            />
+        
+            <span id="nameError" class="error-msg" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">
+              Email Address <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="e.g. maria@company.com"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="emailError"
+            />
+            <span id="emailError" class="error-msg" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="form-control"
+              placeholder="e.g. +63 917 000 0000"
+              autocomplete="tel"
+              aria-describedby="phoneError"
+            />
+            <span id="phoneError" class="error-msg" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">
+              Your Message <span class="required" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              class="form-control"
+              placeholder="Tell us about what you're looking for…"
+              rows="4"
+              required
+              aria-required="true"
+              aria-describedby="messageError"
+            ></textarea>
+            <span id="messageError" class="error-msg" role="alert" aria-live="polite"></span>
+          </div>
+       
+          <button
+            type="submit"
+            id="submitBtn"
+            class="btn-submit"
+            aria-label="Submit lead form"
+          >
+            Submit Lead →
+          </button>
+
+        </form><!-- /leadForm -->
+      </div><!-- /formPanel -->
+    
+      <div
+        id="successPanel"
+        class="success-panel"
+        role="status"
+        aria-live="polite"
+        aria-label="Form submitted successfully"
+      >
+        <!-- Animated checkmark icon -->
+        <div class="success-icon" aria-hidden="true">✓</div>
+
+        <!-- Dynamic name inserted by formController.js -->
+        <h2>Thank you, <span id="successName"></span></h2>
+
+        <p>Your lead has been captured in our CRM. A team member will follow up with you within 24 hours.</p>
+       
+        <div class="success-meta" aria-label="Automated CRM actions triggered">
+          <span>📧 Welcome email sent</span>
+          <span>👤 Lead assigned</span>
+          <span>🔔 Team notified</span>
+        </div>
+      </div><!-- /successPanel -->
+
+    </section>
+    <!-- ── FOOTER NOTE ─────────────────────────────────── -->
+    <footer class="footer-note">
+      <p>
+        🔒 Your information is secure and will never be shared.<br />
+        This form is a simulated CRM component built with vanilla
+        <a href="#" aria-label="Learn about HTML">HTML</a>,
+        <a href="#" aria-label="Learn about CSS">CSS</a> &amp;
+        <a href="#" aria-label="Learn about JavaScript">JavaScript</a>.
+      </p>
+    </footer>
+
+  </main><!-- /page-wrapper -->
+  <script src="../controller/formController.js"></script>
+
+</body>
+</html>

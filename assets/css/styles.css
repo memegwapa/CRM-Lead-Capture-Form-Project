@@ -1,0 +1,385 @@
+
+/* ── 1. GOOGLE FONTS IMPORT ─────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── 2. CSS VARIABLES (Design Tokens) ───────────────── */
+:root {
+  /* Colors */
+  --color-bg:          #0d1117;       /* Page background: deep navy-black */
+  --color-surface:     #161b27;       /* Card surface */
+  --color-surface-2:   #1e2535;       /* Input background */
+  --color-border:      #2a3347;       /* Subtle borders */
+  --color-accent:      #e8a838;       /* Warm amber — primary accent */
+  --color-accent-dim:  #b8832a;       /* Darker amber for hover */
+  --color-text-primary:  #eef0f4;     /* Near-white text */
+  --color-text-secondary:#8a93a8;     /* Muted label text */
+  --color-success-bg:  #0d2218;       /* Success state bg */
+  --color-success-text:#4ade80;       /* Success green */
+  --color-error:       #f87171;       /* Validation error red */
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* Spacing scale */
+  --space-xs:  0.375rem;
+  --space-sm:  0.75rem;
+  --space-md:  1.25rem;
+  --space-lg:  2rem;
+  --space-xl:  3rem;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-mid:  300ms ease;
+}
+
+/* ── 3. CSS RESET & BASE ────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+
+  /* Center content vertically and horizontally */
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg) var(--space-md);
+}
+
+/* ── 4. PAGE LAYOUT ─────────────────────────────────── */
+.page-wrapper {
+  width: 100%;
+  max-width: 560px;          /* Constrain form width */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ── 5. HEADER / BRANDING ───────────────────────────── */
+.brand-header {
+  text-align: center;
+}
+
+/* Small tag above the title */
+.brand-tag {
+  display: inline-block;
+  background: rgba(232, 168, 56, 0.12);
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 999px;
+  border: 1px solid rgba(232, 168, 56, 0.25);
+  margin-bottom: var(--space-sm);
+}
+
+/* Main heading */
+.brand-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);   /* Fluid font size */
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+/* Accent colored word in heading */
+.brand-header h1 span {
+  color: var(--color-accent);
+}
+
+/* Subheading */
+.brand-header p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+/* ── 6. FORM CARD ───────────────────────────────────── */
+.form-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+
+  /* Subtle inner shadow for depth */
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03) inset,
+    0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ── 7. FORM GROUPS (Label + Input pairs) ───────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+/* Last group: no bottom margin */
+.form-group:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Label styling */
+.form-group label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* Required field asterisk */
+.form-group label .required {
+  color: var(--color-accent);
+  margin-left: 2px;
+}
+
+/* ── 8. INPUT & TEXTAREA FIELDS ─────────────────────── */
+.form-control {
+  width: 100%;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+  outline: none;
+  appearance: none;
+}
+
+/* Placeholder text color */
+.form-control::placeholder {
+  color: #3d4c63;
+}
+
+/* Focus state — amber glow ring */
+.form-control:focus {
+  border-color: var(--color-accent);
+  background: #1a2234;
+  box-shadow: 0 0 0 3px rgba(232, 168, 56, 0.15);
+}
+
+/* Invalid / error state */
+.form-control.is-invalid {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
+}
+
+/* Textarea specific sizing */
+textarea.form-control {
+  resize: vertical;           /* Allow only vertical resizing */
+  min-height: 110px;
+}
+
+/* ── 9. VALIDATION ERROR MESSAGES ───────────────────── */
+.error-msg {
+  font-size: 0.75rem;
+  color: var(--color-error);
+  display: none;              /* Hidden by default; shown via JS */
+  align-items: center;
+  gap: 4px;
+}
+
+/* Show the error message when field is invalid */
+.form-group.has-error .error-msg {
+  display: flex;
+}
+
+/* ── 10. SUBMIT BUTTON ──────────────────────────────── */
+.btn-submit {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  margin-top: var(--space-lg);
+
+  background: var(--color-accent);
+  color: #0d1117;             /* Dark text on amber */
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  /* Smooth hover transitions */
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Hover: darken + lift */
+.btn-submit:hover {
+  background: var(--color-accent-dim);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(232, 168, 56, 0.3);
+}
+
+/* Active / click: press down */
+.btn-submit:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Disabled state while "submitting" */
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── 11. SUCCESS STATE ──────────────────────────────── */
+/* The success panel replaces the form on submission */
+.success-panel {
+  display: none;              /* Hidden by default */
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) 0;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Show success panel when active */
+.success-panel.is-visible {
+  display: flex;
+}
+
+/* Animated checkmark icon */
+.success-icon {
+  width: 64px;
+  height: 64px;
+  background: rgba(74, 222, 128, 0.1);
+  border: 2px solid rgba(74, 222, 128, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s both;
+}
+
+.success-panel h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-text-primary);
+}
+
+.success-panel p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  max-width: 300px;
+}
+
+/* Metadata tags shown in success panel */
+.success-meta {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-xs);
+}
+
+.success-meta span {
+  background: rgba(232, 168, 56, 0.1);
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 168, 56, 0.2);
+}
+
+/* ── 12. FOOTER NOTE ────────────────────────────────── */
+.footer-note {
+  text-align: center;
+  font-size: 0.72rem;
+  color: #3d4c63;
+  line-height: 1.7;
+}
+
+.footer-note a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--transition-fast);
+}
+
+.footer-note a:hover {
+  color: var(--color-accent);
+}
+
+/* ── 13. ANIMATIONS ─────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Page load fade-in for the whole card */
+.form-card {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* ── 14. RESPONSIVE ADJUSTMENTS ─────────────────────── */
+@media (max-width: 480px) {
+  /* Tighter padding on small screens */
+  .form-card {
+    padding: var(--space-lg) var(--space-md);
+    border-radius: var(--radius-md);
+  }
+
+  body {
+    align-items: flex-start;
+    padding-top: var(--space-lg);
+  }
+}
